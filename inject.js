@@ -852,24 +852,9 @@ function pause(v) {
 }
 
 function resetSpeed(v, target) {
-  if (v.playbackRate === target) {
-    if (v.playbackRate === getKeyBindings("reset")) {
-      if (target !== 1.0) {
-        log("Resetting playback speed to 1.0", 4);
-        setSpeed(v, 1.0);
-      } else {
-        log('Toggling playback speed to "fast" speed', 4);
-        setSpeed(v, getKeyBindings("fast"));
-      }
-    } else {
-      log('Toggling playback speed to "reset" speed', 4);
-      setSpeed(v, getKeyBindings("reset"));
-    }
-  } else {
-    log('Toggling playback speed to "reset" speed', 4);
-    setKeyBindings("reset", v.playbackRate);
-    setSpeed(v, target);
-  }
+  log("Setting playback speed to " + target, 4);
+  setSpeed(v, target);
+  runAction("blink", null, null);
 }
 
 function muted(v) {
